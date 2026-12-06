@@ -1,0 +1,201 @@
+
+/* VARIÁVEIS DE CORES */
+:root {
+    --cor-primaria: #ff0022;
+    --cor-fundo: #bfbfbf;
+    --cor-superficie: #1e1e1e;
+    --cor-texto: #ffffff;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-superficie);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+/* CABEÇALHO */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1rem 2rem;
+    background-color: var(--cor-superficie);
+}
+
+/* TÍTULO DO CABEÇALHO */
+#titulo-principal {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cor-primaria);
+}
+
+/* MENU DE NAVEGAÇÃO */
+.menu ul {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* LINKS DO MENU */
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: var(--cor-texto);
+
+    padding: 0.7rem 1rem;
+    border-radius: 0.3rem;
+
+    transition: background-color 0.3s;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+.menu a:hover {
+    background-color: var(--cor-primaria);
+}
+
+/* ÁREA PRINCIPAL */
+.apresentacao {
+    min-height: 60vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 2rem;
+    text-align: center;
+}
+
+/* CONTEÚDO DA APRESENTAÇÃO */
+.conteudo-apresentacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 1rem;
+    max-width: 50rem;
+}
+
+/* IMAGEM */
+.conteudo-apresentacao img {
+    width: 100%;
+    max-width: 25rem;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+/* TÍTULOS */
+h2 {
+    color: var(--cor-primaria);
+    font-size: 1.8rem;
+}
+
+/* SEÇÕES */
+.secao-informacoes,
+.secao-projetos {
+    padding: 2rem;
+    text-align: center;
+}
+
+/* GRID DE PROJETOS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(18rem, 1fr)
+    );
+
+    gap: 2rem;
+}
+
+/* ARTIGOS DOS PROJETOS */
+.article {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* FIGURAS */
+figure {
+    margin: 0;
+}
+
+figure img {
+    width: 100%;
+    max-width: 25rem;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+figcaption {
+    margin: 1rem 0;
+    font-weight: bold;
+}
+
+/* BOTÕES */
+.botao-primario {
+    display: inline-block;
+
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.3rem;
+
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
+
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.botao-primario:hover {
+    background-color: var(--cor-superficie);
+}
+
+/* RODAPÉ */
+.rodape-principal {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+
+    padding: 2rem;
+    text-align: center;
+}
+
+.rodape-principal a {
+    color: var(--cor-primaria);
+    margin: 0 0.5rem;
+    text-decoration: none;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .menu ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    #titulo-principal {
+        text-align: center;
+        font-size: 1.5rem;
+    }
+
+    .apresentacao {
+        padding: 1rem;
+    }
+}

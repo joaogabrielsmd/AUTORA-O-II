@@ -1,0 +1,85 @@
+
+/* Organização geral da página */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f5f5f5;
+}
+
+/* Formulário */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 90%;
+    max-width: 400px;
+
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+/* Campos */
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+/* Efeito de foco */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 5px rgba(26, 115, 232, 0.5);
+}
+
+/* Barra de progresso */
+.contact-form progress {
+    width: 100%;
+}
+
+/* Estado normal */
+#contador {
+    color: #333;
+}
+
+/* Estado de alerta: acima de 224 caracteres */
+#contador.alerta {
+    color: orange;
+    font-weight: bold;
+}
+
+/* Estado excedido: acima de 280 caracteres */
+#contador.excedido {
+    color: red;
+    font-weight: bold;
+}
+
+.contact-form textarea.excedido {
+    border-color: red;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+}
+
+/* Botão */
+.contact-form button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #1a73e8;
+    color: white;
+    cursor: pointer;
+}
+
+/* Botão desabilitado */
+.contact-form button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}

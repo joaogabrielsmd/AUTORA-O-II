@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Acessos - AVA</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Painel de Acessos ao AVA</h1>
+        <p>Visualização de acessos por dia da semana</p>
+    </header>
+
+    <main class="painel">
+
+        <!-- Gráfico -->
+        <section class="grafico-container">
+            <h2>Acessos por dia</h2>
+
+            <canvas id="grafico">
+                Seu navegador não suporta o elemento Canvas.
+            </canvas>
+
+            <div class="acoes">
+                <button id="ordemOriginal">
+                    Ordem original
+                </button>
+
+                <button id="crescente">
+                    Crescente
+                </button>
+
+                <button id="decrescente">
+                    Decrescente
+                </button>
+
+                <button id="baixarPNG">
+                    Baixar PNG
+                </button>
+            </div>
+        </section>
+
+        <!-- Formulário e tabela -->
+        <section class="dados-container">
+
+            <h2>Gerenciar acessos</h2>
+
+            <form id="formulario">
+
+                <div class="campo">
+                    <label for="rotulo">Dia da semana:</label>
+                    <input
+                        type="text"
+                        id="rotulo"
+                        placeholder="Ex.: Seg"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="valor">Número de acessos:</label>
+                    <input
+                        type="number"
+                        id="valor"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Adicionar acesso
+                </button>
+
+            </form>
+
+            <h3>Dados atuais</h3>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dia</th>
+                            <th>Acessos</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="corpoTabela">
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="estatisticas-container">
+
+            <h2>Estatísticas</h2>
+
+            <div class="estatistica">
+                <h3>Média de acessos</h3>
+                <p id="media">0</p>
+            </div>
+
+            <div class="estatistica">
+                <h3>Maior número de acessos</h3>
+                <p id="maximo">-</p>
+            </div>
+
+            <div class="estatistica">
+                <h3>Menor número de acessos</h3>
+                <p id="minimo">-</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
