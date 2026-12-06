@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Player de Vídeo | Sintel</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="cabecalho">
+            <span class="categoria">CINEMA DIGITAL</span>
+            <h1>Player de vídeo</h1>
+            <p>Uma experiência de reprodução personalizada.</p>
+        </header>
+
+        <section class="player-section">
+
+            <div class="player" id="player">
+
+                <!-- Vídeo sem controles nativos -->
+                <video
+                    id="video"
+                    poster="https://media.w3.org/2010/05/sintel/poster.png"
+                    preload="metadata"
+                    playsinline>
+
+                    <source
+                        src="https://media.w3.org/2010/05/sintel/trailer.mp4"
+                        type="video/mp4">
+
+                    <source
+                        src="https://media.w3.org/2010/05/sintel/trailer.webm"
+                        type="video/webm">
+
+                    Seu navegador não suporta a reprodução de vídeos.
+                </video>
+
+                <!-- Camada de controles personalizados -->
+                <div class="controles" id="controles">
+
+                    <div class="barra-progresso-container">
+
+                        <input
+                            type="range"
+                            id="progresso"
+                            min="0"
+                            max="100"
+                            value="0"
+                            step="0.1"
+                            aria-label="Progresso do vídeo">
+
+                    </div>
+
+                    <div class="barra-controles">
+
+                        <div class="grupo-controles">
+
+                            <button
+                                type="button"
+                                id="btnPlay"
+                                aria-label="Reproduzir">
+                                ▶
+                            </button>
+
+                            <span id="tempoAtual">00:00</span>
+
+                            <span class="separador">/</span>
+
+                            <span id="duracao">00:00</span>
+
+                        </div>
+
+                        <div class="grupo-controles">
+
+                            <!-- Volume -->
+                            <button
+                                type="button"
+                                id="btnMute"
+                                aria-label="Silenciar">
+                                ♪
+                            </button>
+
+                            <input
+                                type="range"
+                                id="volume"
+                                min="0"
+                                max="1"
+                                step="0.01"
+                                value="1"
+                                aria-label="Volume">
+
+                            <!-- Velocidade -->
+                            <select
+                                id="velocidade"
+                                aria-label="Velocidade de reprodução">
+
+                                <option value="0.5">0,5×</option>
+                                <option value="1" selected>1×</option>
+                                <option value="1.5">1,5×</option>
+                                <option value="2">2×</option>
+
+                            </select>
+
+                            <!-- Tela cheia -->
+                            <button
+                                type="button"
+                                id="btnTelaCheia"
+                                aria-label="Entrar em tela cheia">
+                                ⛶
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Lista de capítulos -->
+            <section class="capitulos">
+
+                <div class="titulo-capitulos">
+                    <h2>Capítulos</h2>
+                    <span>Explore o vídeo</span>
+                </div>
+
+                <ul id="listaCapitulos">
+                    <!-- Gerado dinamicamente pelo JavaScript -->
+                </ul>
+
+            </section>
+
+        </section>
+
+        <!-- Informações sobre o vídeo -->
+        <footer class="creditos">
+
+            <h2>Sobre o conteúdo</h2>
+
+            <p>
+                <strong>Sintel</strong> é um curta-metragem de animação
+                produzido pela Blender Foundation, como parte do
+                projeto Durian Open Movie.
+            </p>
+
+            <p>
+                Fonte:
+                <a href="https://durian.blender.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Blender Foundation – Sintel
+                </a>
+            </p>
+
+            <p>
+                Licença:
+                <a href="https://creativecommons.org/licenses/by/3.0/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Creative Commons Atribuição 3.0 (CC BY 3.0)
+                </a>.
+            </p>
+
+            <p>
+                Créditos: © copyright Blender Foundation |
+                durian.blender.org.
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

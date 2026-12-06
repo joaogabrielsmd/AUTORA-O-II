@@ -1,0 +1,443 @@
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #10152b, #202b49);
+    color: #f5f5f5;
+    padding: 30px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+/* =========================================
+   2. CABEÇALHO
+========================================= */
+
+.cabecalho {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    color: #46e0c1;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.cabecalho h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.cabecalho > p:last-child {
+    color: #b8c3d9;
+}
+
+/* =========================================
+   3. PAINEL DE PONTUAÇÃO
+========================================= */
+
+.painel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.indicador {
+    background: #293653;
+    border: 1px solid #405477;
+    border-radius: 12px;
+    padding: 15px 5px;
+    text-align: center;
+}
+
+.indicador span {
+    display: block;
+    font-size: 12px;
+    color: #b8c3d9;
+    margin-bottom: 8px;
+}
+
+.indicador strong {
+    font-size: 23px;
+    color: #46e0c1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   4. ÁREA DO TABULEIRO
+========================================= */
+
+.area-jogo {
+    background: #19243c;
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid #405477;
+}
+
+.titulo-tabuleiro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.titulo-tabuleiro h2 {
+    font-size: 20px;
+}
+
+.titulo-tabuleiro span {
+    color: #46e0c1;
+    font-size: 13px;
+}
+
+/* =========================================
+   5. TABULEIRO COM CSS GRID
+========================================= */
+
+.tabuleiro {
+    display: grid;
+
+    /* Quatro colunas de mesma largura */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: clamp(6px, 2vw, 12px);
+}
+
+/* =========================================
+   6. CARTAS
+========================================= */
+
+.carta {
+    width: 100%;
+
+    /* Mantém as cartas quadradas */
+    aspect-ratio: 1 / 1;
+
+    perspective: 1000px;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    cursor: pointer;
+}
+
+/* Elemento responsável pelo giro 3D */
+.carta-inner {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.6s ease;
+}
+
+/* Animação de revelação */
+.carta.virada .carta-inner {
+    transform: rotateY(180deg);
+}
+
+/* =========================================
+   7. FRENTE E VERSO DAS CARTAS
+========================================= */
+
+.carta-frente,
+.carta-verso {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    border-radius: 12px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Verso da carta */
+.carta-verso {
+    background: linear-gradient(145deg, #34496e, #263653);
+
+    border: 2px solid #536b93;
+
+    color: #46e0c1;
+
+    font-size: clamp(20px, 5vw, 36px);
+}
+
+/* Frente da carta */
+.carta-frente {
+    background: #e9f4f5;
+
+    color: #19243c;
+
+    transform: rotateY(180deg);
+
+    border: 3px solid #46e0c1;
+}
+
+/* Imagens SVG individuais */
+.carta-frente img {
+    width: 45%;
+    height: 45%;
+
+    object-fit: contain;
+}
+
+/* Rótulo das imagens */
+.carta-frente span {
+    font-size: clamp(9px, 2vw, 13px);
+
+    font-weight: bold;
+
+    margin-top: 5px;
+}
+
+/* =========================================
+   8. PARES ENCONTRADOS
+========================================= */
+
+.carta.encontrada .carta-frente {
+    background: #d5fff2;
+
+    border: 3px solid #46e0c1;
+
+    box-shadow: 0 0 14px #46e0c188;
+}
+
+.carta.encontrada {
+    cursor: default;
+}
+
+/* =========================================
+   9. ACESSIBILIDADE
+========================================= */
+
+.carta:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+    border-radius: 12px;
+}
+
+/* =========================================
+   10. RECORDES
+========================================= */
+
+.recorde {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+    padding: 16px;
+
+    background: #293653;
+
+    border-radius: 12px;
+
+    color: #46e0c1;
+}
+
+.recorde strong {
+    color: white;
+    font-size: 14px;
+    text-align: right;
+}
+
+/* =========================================
+   11. RODAPÉ
+========================================= */
+
+footer {
+    text-align: center;
+
+    color: #8796b2;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    margin-top: 30px;
+}
+
+/* =========================================
+   12. MODAL DE CONCLUSÃO
+========================================= */
+
+dialog {
+    margin: auto;
+
+    width: min(90%, 380px);
+
+    border: 1px solid #46e0c1;
+
+    border-radius: 20px;
+
+    background: #19243c;
+
+    color: white;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+/* Fundo escurecido */
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+
+    backdrop-filter: blur(5px);
+}
+
+.conteudo-modal h2 {
+    font-size: 30px;
+
+    margin-bottom: 10px;
+}
+
+.conteudo-modal > p {
+    color: #b8c3d9;
+
+    margin-bottom: 20px;
+}
+
+/* Ícone de conclusão */
+.icone-final {
+    font-size: 55px;
+
+    margin-bottom: 15px;
+}
+
+/* Resultado da partida */
+.resultado-final {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin: 20px 0;
+}
+
+.resultado-final div {
+    background: #293653;
+
+    border-radius: 12px;
+
+    padding: 15px;
+}
+
+.resultado-final span,
+.resultado-final strong {
+    display: block;
+}
+
+.resultado-final span {
+    font-size: 12px;
+
+    color: #b8c3d9;
+
+    margin-bottom: 8px;
+}
+
+.resultado-final strong {
+    color: #46e0c1;
+
+    font-size: 23px;
+}
+
+/* Mensagem de recorde */
+#mensagemRecorde {
+    color: #46e0c1;
+
+    font-weight: bold;
+}
+
+/* Botão de reinicialização */
+#reiniciar {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #46e0c1;
+
+    color: #10152b;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+#reiniciar:hover {
+    background: #78f5dc;
+}
+
+/* =========================================
+   13. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .area-jogo {
+        padding: 12px;
+    }
+
+    .painel {
+        gap: 6px;
+    }
+
+    .indicador {
+        padding: 12px 3px;
+    }
+
+    .indicador strong {
+        font-size: 19px;
+    }
+
+    .titulo-tabuleiro span {
+        font-size: 11px;
+    }
+
+    .recorde {
+        font-size: 12px;
+    }
+}

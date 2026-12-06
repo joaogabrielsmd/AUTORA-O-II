@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Árvore DOM</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Documentação: Árvore DOM</h1>
+        <p>Conhecendo e explorando a estrutura dos documentos HTML.</p>
+    </header>
+
+    <main class="layout">
+
+        <!-- Navegação: o sumário será inserido pelo JavaScript -->
+        <nav id="sumario" aria-label="Sumário do artigo">
+            <h2>Sumário</h2>
+        </nav>
+
+        <!-- Conteúdo principal -->
+        <article id="artigo">
+
+            <h2>Introdução ao DOM</h2>
+
+            <h3>O que é a Árvore DOM?</h3>
+
+            <p>
+                O DOM (Document Object Model) representa a estrutura
+                de um documento HTML em forma de árvore.
+                Através dele, podemos acessar elementos utilizando
+                <em>JavaScript</em>, modificar conteúdos com
+                <strong>facilidade</strong> e destacar informações
+                importantes como <mark>elementos selecionados</mark>.
+            </p>
+
+            <figure>
+                <img src="assets/secao1.jpg"
+                     alt="Ilustração representando uma árvore DOM">
+                <figcaption>Representação da estrutura DOM.</figcaption>
+            </figure>
+
+            <h3>Como funciona a estrutura?</h3>
+
+            <p>
+                Cada elemento HTML representa um nó na árvore.
+                Os elementos podem possuir filhos, pais e irmãos,
+                formando uma estrutura hierárquica.
+            </p>
+
+            <ol>
+                <li>O que é DOM?</li>
+                <li>Como funciona?</li>
+                <li>Como pode ajudar no desenvolvimento web?</li>
+            </ol>
+
+
+            <h2>Navegação pela árvore DOM</h2>
+
+            <h3>Propriedade children</h3>
+
+            <p>
+                A propriedade children permite acessar os elementos
+                filhos de determinado nó, facilitando a navegação
+                pela estrutura do documento.
+            </p>
+
+            <figure>
+                <img src="assets/secao2.jpg"
+                     alt="Exemplo de navegação pela árvore DOM">
+                <figcaption>Navegação entre elementos DOM.</figcaption>
+            </figure>
+
+            <h3>Percorrendo os elementos</h3>
+
+            <p>
+                Uma função recursiva pode percorrer todos os elementos
+                descendentes, analisando cada nó e seus respectivos
+                filhos.
+            </p>
+
+            <ol>
+                <li>Por onde começar?</li>
+                <li>Quais são as conexões?</li>
+                <li>Em que momentos posso usar?</li>
+            </ol>
+
+
+            <h2>Aplicações práticas do DOM</h2>
+
+            <h3>Manipulação de elementos</h3>
+
+            <p>
+                Com JavaScript, podemos criar, remover e modificar
+                elementos HTML dinamicamente, atualizando a interface
+                sem precisar recarregar a página.
+            </p>
+
+            <figure>
+                <img src="assets/secao3.png"
+                     alt="Exemplo de aplicação prática do DOM">
+                <figcaption>Manipulação dinâmica dos elementos.</figcaption>
+            </figure>
+
+            <h3>Importância da recursividade</h3>
+
+            <p>
+                A recursividade permite desenvolver soluções capazes
+                de percorrer estruturas hierárquicas de maneira
+                organizada, como árvores e documentos HTML.
+            </p>
+
+            <ol>
+                <li>Como o DOM facilita a implementação?</li>
+                <li>Como a manipulação refina o código?</li>
+                <li>Usar DOM é uma boa prática?</li>
+            </ol>
+
+        </article>
+
+        <!-- Painel de estatísticas -->
+        <aside id="estatisticas">
+
+            <h2>Estatísticas do documento</h2>
+
+            <dl>
+                <dt>Total de elementos descendentes:</dt>
+                <dd id="total-elementos">0</dd>
+
+                <dt>Quantidade de elementos por tag:</dt>
+                <dd>
+                    <ul id="contagem-tags"></ul>
+                </dd>
+
+                <dt>Nós de texto não vazios:</dt>
+                <dd id="total-textos">0</dd>
+
+                <dt>Profundidade máxima da árvore:</dt>
+                <dd id="profundidade-maxima">0</dd>
+            </dl>
+
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>Atividade prática — Manipulação da Árvore DOM.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+/* Configurações gerais */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+header,
+footer {
+    padding: 20px;
+    text-align: center;
+    background-color: #26374a;
+    color: white;
+}
+
+header h1 {
+    margin-top: 0;
+}
+
+.layout {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 20px;
+}
+
+/* Sumário */
+
+#sumario {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+#sumario h2 {
+    margin-top: 0;
+}
+
+#sumario ol {
+    padding-left: 25px;
+}
+
+#sumario ol ol {
+    padding-left: 25px;
+}
+
+#sumario li {
+    margin-bottom: 8px;
+}
+
+#sumario a {
+    color: #245a91;
+    text-decoration: none;
+}
+
+#sumario a:hover {
+    text-decoration: underline;
+}
+
+/* Link ativo */
+
+#sumario a.ativo {
+    color: #c0392b;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Artigo */
+
+article {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+article h2 {
+    color: #26374a;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 8px;
+    scroll-margin-top: 20px;
+}
+
+article h3 {
+    color: #386b9b;
+    scroll-margin-top: 20px;
+}
+
+article img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: auto;
+}
+
+figure {
+    margin: 25px 0;
+    text-align: center;
+}
+
+figcaption {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Estatísticas */
+
+#estatisticas {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+#estatisticas h2 {
+    color: #26374a;
+}
+
+#estatisticas dt {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#estatisticas dd {
+    margin-left: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Layout para telas maiores */
+
+@media (min-width: 768px) {
+
+    .layout {
+        display: grid;
+
+        grid-template-columns: 240px minmax(0, 1fr);
+
+        align-items: start;
+        gap: 25px;
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    #sumario {
+        position: sticky;
+        top: 20px;
+
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+    }
+
+    #estatisticas {
+        grid-column: 2;
+    }
+
+}

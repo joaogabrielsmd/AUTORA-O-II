@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Loja SMD - Administração</title>
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <h1>Loja SMD</h1>
+    <h2>Painel Administrativo</h2>
+  </header>
+
+  <main>
+
+    <section id="consulta">
+
+      <h2>Consultar Catálogo</h2>
+
+      <!-- BUSCA POR NOME -->
+
+      <label for="busca">Buscar produto:</label>
+      <input
+        type="text"
+        id="busca"
+        placeholder="Digite o nome do produto"
+      >
+
+      <!-- CRITÉRIO DE ORDENAÇÃO -->
+
+      <label for="campoOrdenacao">Ordenar por:</label>
+
+      <select id="campoOrdenacao">
+        <option value="nome">Nome</option>
+        <option value="preco">Preço</option>
+        <option value="estoque">Estoque</option>
+      </select>
+
+      <!-- SENTIDO DA ORDENAÇÃO -->
+
+      <label for="sentido">Sentido:</label>
+
+      <select id="sentido">
+        <option value="crescente">Crescente</option>
+        <option value="decrescente">Decrescente</option>
+      </select>
+
+    </section>
+
+
+    <!-- TABELA DE PRODUTOS -->
+
+    <section id="catalogo">
+
+      <h2>Produtos Cadastrados</h2>
+
+      <table border="1">
+
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Estoque</th>
+          </tr>
+        </thead>
+
+        <tbody id="corpoTabela">
+        </tbody>
+
+      </table>
+
+      <p id="estatisticasOrdenacao" aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- RESUMO DO CATÁLOGO -->
+
+    <section id="resumo">
+
+      <h2>Resumo do Catálogo</h2>
+
+      <p id="resumoCatalogo" aria-live="polite"></p>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

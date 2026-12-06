@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memória Digital | SMD</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="cabecalho">
+            <p class="subtitulo">SISTEMAS E MÍDIAS DIGITAIS</p>
+            <h1>Memória Digital</h1>
+            <p>Encontre os pares e teste sua memória criativa!</p>
+        </header>
+
+        <section class="painel" aria-label="Placar do jogo">
+
+            <div class="indicador">
+                <span>Jogadas</span>
+                <strong id="jogadas">0</strong>
+            </div>
+
+            <div class="indicador">
+                <span>Pares encontrados</span>
+                <strong id="pares">0/8</strong>
+            </div>
+
+            <div class="indicador">
+                <span>Tempo</span>
+                <strong id="cronometro">00:00</strong>
+            </div>
+
+        </section>
+
+        <section class="area-jogo">
+
+            <div class="titulo-tabuleiro">
+                <h2>Tabuleiro</h2>
+                <span>Encontre os 8 pares</span>
+            </div>
+
+            <div id="tabuleiro"
+                 class="tabuleiro"
+                 aria-label="Tabuleiro do jogo da memória">
+            </div>
+
+        </section>
+
+        <section class="recorde">
+            <span>★ Seu melhor resultado</span>
+            <strong id="recorde">Ainda não há recorde</strong>
+        </section>
+
+        <footer>
+            <p>Desenvolvido para Autoração Multimídia II</p>
+            <p>Desafie sua memória no universo digital!</p>
+        </footer>
+
+    </main>
+
+    <!-- Modal de conclusão -->
+    <dialog id="modalFinal">
+
+        <div class="conteudo-modal">
+
+            <div class="icone-final">🏆</div>
+
+            <h2>Parabéns!</h2>
+
+            <p>Você encontrou todos os pares!</p>
+
+            <div class="resultado-final">
+                <div>
+                    <span>Tempo</span>
+                    <strong id="tempoFinal">00:00</strong>
+                </div>
+
+                <div>
+                    <span>Jogadas</span>
+                    <strong id="jogadasFinal">0</strong>
+                </div>
+            </div>
+
+            <p id="mensagemRecorde"></p>
+
+            <button id="reiniciar" type="button">
+                Jogar novamente
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- O sprite SVG externo contém os oito ícones -->
+</body>
+</html>

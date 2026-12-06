@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agenda de Estudos</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Agenda de Estudos</h1>
+        <p>Organize suas atividades acadêmicas.</p>
+    </header>
+
+    <main>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+
+        <section>
+
+            <h2>Adicionar tarefa</h2>
+
+            <form id="formulario">
+
+                <label for="descricao">Descrição:</label>
+                <input
+                    type="text"
+                    id="descricao"
+                    placeholder="Ex.: Estudar JavaScript"
+                    required
+                >
+
+                <label for="disciplina">Disciplina:</label>
+                <input
+                    type="text"
+                    id="disciplina"
+                    placeholder="Ex.: Programação Web"
+                    required
+                >
+
+                <label for="prioridade">Prioridade:</label>
+
+                <select id="prioridade" required>
+                    <option value="alta">Alta</option>
+                    <option value="media" selected>Média</option>
+                    <option value="baixa">Baixa</option>
+                </select>
+
+                <label for="entrega">Data de entrega:</label>
+                <input
+                    type="date"
+                    id="entrega"
+                    required
+                >
+
+                <button type="submit">Adicionar tarefa</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- FILTROS -->
+
+        <section>
+
+            <h2>Minhas tarefas</h2>
+
+            <div id="filtros">
+
+                <button type="button" class="filtro ativo" data-filtro="todas">
+                    Todas
+                </button>
+
+                <button type="button" class="filtro" data-filtro="pendentes">
+                    Pendentes
+                </button>
+
+                <button type="button" class="filtro" data-filtro="concluidas">
+                    Concluídas
+                </button>
+
+            </div>
+
+            <!-- LISTA DE TAREFAS -->
+
+            <ul id="listaTarefas"></ul>
+
+            <!-- CONTAGEM -->
+
+            <p id="total" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

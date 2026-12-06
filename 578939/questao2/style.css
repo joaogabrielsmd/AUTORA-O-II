@@ -1,0 +1,455 @@
+
+/* 1. CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+
+    /* MOBILE FIRST: uma coluna */
+    display: grid;
+
+    grid-template-areas:
+        "cabecalho"
+        "navegacao"
+        "principal"
+        "lateral"
+        "rodape";
+
+    grid-template-columns: 1fr;
+
+    /* Variáveis do tema */
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+
+/* 2. TEMA CLARO - VARIÁVEIS */
+
+:root {
+    color-scheme: light;
+
+    --cor-fundo: #f4f4f4;
+    --cor-texto: #333333;
+    --cor-cartao: #ffffff;
+    --cor-cabecalho: #263b55;
+    --cor-navegacao: #344f70;
+    --cor-destaque: #d69e36;
+    --cor-borda: #dddddd;
+    --cor-sombra: rgba(0, 0, 0, 0.15);
+}
+
+
+/* 3. TEMA ESCURO AUTOMÁTICO */
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        color-scheme: dark;
+
+        --cor-fundo: #181818;
+        --cor-texto: #eeeeee;
+        --cor-cartao: #292929;
+        --cor-cabecalho: #111c2b;
+        --cor-navegacao: #202f42;
+        --cor-destaque: #f2bd59;
+        --cor-borda: #555555;
+        --cor-sombra: rgba(0, 0, 0, 0.5);
+    }
+
+}
+
+
+/*  4. CABEÇALHO */
+
+.cabecalho {
+    grid-area: cabecalho;
+
+    background-color: var(--cor-cabecalho);
+    color: white;
+
+    padding: 1.5rem;
+
+    text-align: center;
+
+    /* Cabeçalho fixo durante a rolagem */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.cabecalho h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.cabecalho p {
+    margin: 0.5rem 0 0;
+}
+
+
+/* 5. NAVEGAÇÃO */
+
+.navegacao {
+    grid-area: navegacao;
+
+    background-color: var(--cor-navegacao);
+
+    padding: 1rem;
+}
+
+.navegacao ul {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.navegacao a {
+    display: block;
+
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+
+    padding: 0.5rem;
+    border-bottom: 2px solid transparent;
+}
+
+.navegacao a:hover {
+    border-bottom-color: var(--cor-destaque);
+}
+
+
+/* 6. CONTEÚDO PRINCIPAL */
+
+.principal {
+    grid-area: principal;
+
+    min-width: 0;
+
+    padding: 1rem;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+h2 {
+    color: var(--cor-destaque);
+
+    border-bottom: 2px solid var(--cor-borda);
+
+    padding-bottom: 0.5rem;
+}
+
+
+/* 7. TRAILER */
+
+.destaque__video {
+    display: block;
+
+    width: 100%;
+    max-width: 50rem;
+
+    height: auto;
+
+    border-radius: 0.5rem;
+}
+
+
+/* 8. LISTA DE FILMES - FLEXBOX */
+
+.lista-filmes {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 1.5rem;
+
+    align-items: stretch;
+}
+
+
+/* 9. CARTÕES DE FILMES */
+
+.filme {
+
+    background-color: var(--cor-cartao);
+
+    border: 1px solid var(--cor-borda);
+
+    border-radius: 0.5rem;
+
+    padding: 1rem;
+
+    box-shadow: 0 2px 6px var(--cor-sombra);
+
+    /* Necessário para posicionar o selo */
+    position: relative;
+
+    /* Largura responsiva */
+    flex: 1 1 15rem;
+
+    min-width: 0;
+
+    /* Transição do efeito hover */
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+/* 10. EFEITO DE ELEVAÇÃO */
+
+.filme:hover {
+
+    transform: translateY(-0.5rem);
+
+    box-shadow: 0 0.8rem 1.5rem var(--cor-sombra);
+
+}
+
+
+/*  11. MODIFICADOR: FILME PREMIADO */
+
+.filme--premiado {
+
+    border: 2px solid var(--cor-destaque);
+
+}
+
+
+/* Selo de premiação */
+
+.filme__selo {
+
+    position: absolute;
+
+    top: 0.5rem;
+    right: 0.5rem;
+
+    background-color: var(--cor-destaque);
+
+    color: #222222;
+
+    padding: 0.3rem 0.7rem;
+
+    border-radius: 0.3rem;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+
+    z-index: 1;
+}
+
+
+/*12. FIGURAS E PÔSTERES */
+
+.filme__figura {
+    margin: 0 0 1rem;
+}
+
+.filme__figura img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+
+    border-radius: 0.3rem;
+}
+
+.filme__figura figcaption {
+
+    font-size: 0.85rem;
+
+    color: var(--cor-texto);
+
+    margin-top: 0.5rem;
+}
+
+
+/* =========================================
+   13. TEXTOS DOS CARTÕES - BEM
+========================================= */
+
+.filme__titulo {
+
+    color: var(--cor-destaque);
+
+    margin: 0.5rem 0;
+
+    font-size: 1.2rem;
+}
+
+.filme__sinopse {
+
+    font-size: 0.95rem;
+
+    margin: 0.5rem 0;
+
+}
+
+.filme__duracao {
+
+    font-weight: bold;
+
+    font-size: 0.9rem;
+
+    margin-bottom: 0;
+
+}
+
+
+/* =========================================
+   14. ÁREA LATERAL
+========================================= */
+
+.lateral {
+
+    grid-area: lateral;
+
+    background-color: var(--cor-cartao);
+
+    padding: 1rem;
+
+    border: 1px solid var(--cor-borda);
+
+}
+
+.programacao__lista {
+
+    padding-left: 2rem;
+
+}
+
+.programacao__lista li {
+
+    padding: 0.7rem;
+
+    border-bottom: 1px solid var(--cor-borda);
+
+}
+
+
+/* Linhas zebradas */
+
+.programacao__lista li:nth-child(odd) {
+
+    background-color: var(--cor-fundo);
+
+}
+
+
+/* =========================================
+   15. RODAPÉ
+========================================= */
+
+.rodape {
+
+    grid-area: rodape;
+
+    background-color: var(--cor-cabecalho);
+
+    color: white;
+
+    text-align: center;
+
+    padding: 1.5rem;
+
+}
+
+
+/* =========================================
+   16. TABLETS - A PARTIR DE 768px
+========================================= */
+
+@media (min-width: 768px) {
+
+    body {
+
+        grid-template-columns: 1fr 3fr;
+
+        grid-template-areas:
+
+            "cabecalho cabecalho"
+
+            "navegacao principal"
+
+            "lateral principal"
+
+            "rodape rodape";
+
+    }
+
+    .navegacao ul {
+
+        flex-direction: column;
+
+    }
+
+    .principal {
+
+        padding: 1.5rem;
+
+    }
+
+}
+
+
+/* =========================================
+   17. COMPUTADORES - A PARTIR DE 1200px
+========================================= */
+
+@media (min-width: 1200px) {
+
+    body {
+
+        grid-template-columns: 1fr 3fr 1fr;
+
+        grid-template-areas:
+
+            "cabecalho cabecalho cabecalho"
+
+            "navegacao principal lateral"
+
+            "rodape rodape rodape";
+
+    }
+
+    .navegacao ul {
+
+        flex-direction: column;
+
+    }
+
+    .lateral {
+
+        align-self: start;
+
+    }
+
+    .principal {
+
+        padding: 2rem;
+
+    }
+
+}

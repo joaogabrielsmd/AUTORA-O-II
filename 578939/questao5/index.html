@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <form class="contact-form" id="contactForm">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="message">Mensagem:</label>
+        <textarea id="message" rows="5"></textarea>
+
+        <progress id="progress" max="280" value="0"></progress>
+
+        <span id="contador">0/280</span>
+
+        <button type="submit" id="botao">Enviar</button>
+
+    </form>
+
+</body>
+</html>
